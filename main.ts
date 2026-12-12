@@ -1,4 +1,6 @@
 // Launch Radar, conviction-2: a token-radar-01 entry (Node 22, standard library only).
+// The board covers the whole watchlist plus an early radar below the floor, and the
+// dashboard recomputes every row from the stated model so the numbers can be audited.
 // Model calibrated on the snapshot's live-token median market-cap/TVL; farm plans
 // open with official-link verification and close with explicit exit rules.
 //
@@ -89,7 +91,7 @@ writeFileSync(join(out, 'dossier.json'), buildDossier(out, { text_max_bytes: TEX
 
 const top = board.slice(0, 3).map((r) => `#${r.rank} ${r.name}`).join(', ');
 process.stdout.write(
-  `launch radar (conviction-2): top of the board: ${top}\n` +
+  `launch radar (conviction-2): watchlist covered, top of the board: ${top}\n` +
   `token radar: ${snapshot.protocols.length} protocols, ${snapshot.watchlist.length} on the watchlist, ${board.length} rows scored (${radar.early_size} early, ${radar.live_size} live set aside)\n` +
     `token radar: wrote ${join(out, 'board.json')}, ${join(out, 'data.js')}, ${join(out, 'dashboard')} (3 files), ${join(out, 'screenshots')} (${shots.length} images) and ${join(out, 'dossier.json')}\n`,
 );
